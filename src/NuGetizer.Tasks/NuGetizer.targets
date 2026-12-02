@@ -158,16 +158,23 @@ Copyright (c) .NET Foundation. All rights reserved.
     current project.
 		-->
 
-    <!-- Workaround for Xamarin.Android 9.4 requires DesignTimeBuild to be set for its FilterAssemblies target -->
+    <!--
+    Call each reference with the global properties a normal build uses, so GetPackageContents runs on the same
+    project instance that Build built. Each extra global property would start another configuration of the
+    reference, which would build it again into the same obj folder, racing with the normal build in parallel builds.
+    Only PackFolder/PackFrameworkSpecific (a PackFolder override) and _PackAsPrivateAssets (PrivateAssets=all) are
+    passed, since they change what the reference infers. NuGetizer.Shared.targets keeps them out of the build of
+    the reference's own references.
+    BuildingPackage isn't passed: this project assigns package paths to the referenced contents (IsPackaging below).
+    -->
     <MSBuild Projects="@(_NuGetizedProjectReference)"
              Targets="GetPackageContents"
              BuildInParallel="$(BuildInParallel)"
-             Properties="%(_NuGetizedProjectReference.SetConfiguration); 
-                         %(_NuGetizedProjectReference.SetPlatform); 
-                         %(_NuGetizedProjectReference.SetTargetFramework); 
+             Properties="%(_NuGetizedProjectReference.SetConfiguration);
+                         %(_NuGetizedProjectReference.SetPlatform);
+                         %(_NuGetizedProjectReference.SetTargetFramework);
                          %(_NuGetizedProjectReference.SetPackFolder);
-                         BuildingPackage=$(BuildingPackage); 
-                         DesignTimeBuild=false"
+                         %(_NuGetizedProjectReference.SetPrivateAssets)"
              Condition="'@(ProjectReferenceWithConfiguration)' != '' and '@(_NuGetizedProjectReference)' != ''"
              RemoveProperties="%(_NuGetizedProjectReference.GlobalPropertiesToRemove)">
       <Output TaskParameter="TargetOutputs" ItemName="_ReferencedPackageContent" />
@@ -251,10 +258,10 @@ Copyright (c) .NET Foundation. All rights reserved.
     <MSBuild Projects="@(_MSBuildProjectReferenceExistent)"
              Targets="GetTargetPathWithTargetPlatformMoniker"
              BuildInParallel="$(BuildInParallel)"
-             Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration); 
+             Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration);
                          %(_MSBuildProjectReferenceExistent.SetPlatform);
                          %(_MSBuildProjectReferenceExistent.SetTargetFramework)"
-             RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove)">
+             RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove)$(_GlobalPropertiesToRemoveFromProjectReferences)">
       <Output TaskParameter="TargetOutputs" ItemName="_ReferencedProjectTargetPath" />
     </MSBuild>
 
@@ -270,11 +277,11 @@ Copyright (c) .NET Foundation. All rights reserved.
       <_NonNuGetizedProjectReference Include="@(_MSBuildProjectReferenceExistent)" Condition="'$(_IsNuGetized)' != 'true'" />
       <!-- We will only process for packaging the project references that haven't been excluded from packaging and are nugetized -->
       <_NuGetizedProjectReference Include="@(_MSBuildProjectReferenceExistent)" Condition="'$(_IsNuGetized)' == 'true'">
-        <!-- By flagging PrivateAssets=all nugetized references as IsPackable=false, we cause its assets to be 
-             packed together with the build output, instead of referenced as a dependency.
-             This works because default value for IsPackable checks for '' before defaulting 
-             to whether there is a PackageId property. -->
-        <AdditionalProperties Condition="'$(_PrivateAssets)' == 'all'">IsPackable=false;%(_MSBuildProjectReferenceExistent.AdditionalProperties)</AdditionalProperties>
+        <!-- PrivateAssets=all nugetized references (and their own references) become IsPackable=false, so their assets
+             are packed together with the build output, instead of referenced as a dependency.
+             We don't pass IsPackable=false itself: it can't be told apart from an IsPackable=false global property
+             of the whole build, so it couldn't be kept out of the build of the reference's own references. -->
+        <SetPrivateAssets Condition="'$(_PrivateAssets)' == 'all'">_PackAsPrivateAssets=true</SetPrivateAssets>
         <!-- If the project reference itself declares a PackFolder, use that instead of the calling project's -->
         <SetPackFolder Condition="'%(PackFolder)' != ''">PackFolder=%(PackFolder)</SetPackFolder>
         <!-- Otherwise, set both PackFolder and PackFrameworkSpecific so it will match the caller's -->
@@ -322,5 +329,4 @@ Copyright (c) .NET Foundation. All rights reserved.
   </Target>
 
   <Import Project="NuGetizer.Authoring.targets" Condition="'$(IsPackagingProject)' == 'true'" />
-  <Import Project="NuGetizer.MultiTargeting.targets" Condition="'$(IsCrossTargetingBuild)' == 'true' And '$(FromPackagingProject)' == 'true'" />
 </Project>

@@ -54,6 +54,11 @@ Copyright (c) .NET Foundation. All rights reserved.
   </PropertyGroup>
 
   <PropertyGroup Label="Hidden">
+    <!-- A referencing project packs this one (and its references) as private assets (PrivateAssets=all), so its contents
+         are bundled instead of becoming a package dependency. Set again here, after the project body, so it wins like a
+         global IsPackable=false would. See NuGetizer.props and _SplitProjectReferencesByIsNuGetized. -->
+    <IsPackable Condition="'$(_PackAsPrivateAssets)' == 'true'">false</IsPackable>
+
     <!-- Matches the SDK Pack default when set to true. -->
     <PackageId Condition="'$(IsPackable)' == 'true' and '$(PackageId)' == ''">$(AssemblyName)</PackageId>
     <PackageId Condition="'$(IsPackable)' == 'true' and '$(PackageId)' == ''">$(MSBuildProjectName)</PackageId>
@@ -62,6 +67,13 @@ Copyright (c) .NET Foundation. All rights reserved.
     <IsPackable Condition="'$(IsPackable)' == '' and '$(PackageId)' == ''">false</IsPackable>
     <!-- When the project is building a package, AssignPackagePath always assigns a PackagePath, regardless of the project PackageId -->
     <BuildingPackage Condition="'$(BuildingPackage)' == '' and '$(IsPackagingProject)' == 'true'">true</BuildingPackage>
+
+    <!-- The pack properties a referencing project passes when getting this project's package contents only apply to packing.
+         Keep them out of the build of this project's references (ResolveProjectReferences and the rest of the project reference
+         protocol), so those always build in the configuration a normal build uses, and never twice in parallel.
+         NuGetizer's own GetPackageContents calls on references don't use this property, so the pack properties still flow
+         to the referenced contents. -->
+    <_GlobalPropertiesToRemoveFromProjectReferences>$(_GlobalPropertiesToRemoveFromProjectReferences);PackFolder;PackFrameworkSpecific;_PackAsPrivateAssets</_GlobalPropertiesToRemoveFromProjectReferences>
   </PropertyGroup>
 
   <ItemGroup>

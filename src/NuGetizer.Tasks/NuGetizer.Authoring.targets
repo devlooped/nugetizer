@@ -29,7 +29,6 @@ Copyright (c) .NET Foundation. All rights reserved.
     <ProjectReference>
       <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-      <AdditionalProperties>FromPackagingProject=true</AdditionalProperties>
     </ProjectReference>
   </ItemDefinitionGroup>
 

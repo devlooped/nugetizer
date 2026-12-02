@@ -22,6 +22,7 @@ class TestOutputLogger : ILogger
         Errors = new List<BuildErrorEventArgs>();
         FinishedTargets = new List<TargetFinishedEventArgs>();
         FinishedTasks = new List<TaskFinishedEventArgs>();
+        StartedProjects = new List<ProjectStartedEventArgs>();
     }
 
     public LoggerVerbosity Verbosity { get; set; }
@@ -36,10 +37,13 @@ class TestOutputLogger : ILogger
 
     public List<TaskFinishedEventArgs> FinishedTasks { get; private set; } = new List<TaskFinishedEventArgs>();
 
+    public List<ProjectStartedEventArgs> StartedProjects { get; private set; } = new List<ProjectStartedEventArgs>();
+
     public void Initialize(IEventSource eventSource)
     {
         eventSource.TargetFinished += (sender, e) => FinishedTargets.Add(e);
         eventSource.TaskFinished += (sender, e) => FinishedTasks.Add(e);
+        eventSource.ProjectStarted += (sender, e) => StartedProjects.Add(e);
 
         eventSource.AnyEventRaised += (sender, e) =>
         {
