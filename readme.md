@@ -394,6 +394,11 @@ via the `PackFolder` attribute on the `ProjectReference` itself:
 
 Finally, you can focedly turn a project reference build output into a private asset even if it defines a `PackageId` by adding `PrivateAssets=all`. This is very useful for build and analyzer packages, which typically reference the main library project too, but need its output as private, since neither can use dependencies at run-time.
 
+Getting the package contents of a referenced project reuses the project instance a normal build built, 
+since NuGetizer calls it with the same global properties (`Configuration`, `Platform` and `TargetFramework`). 
+Only a `PackFolder` override or `PrivateAssets=all` adds properties, and only to get the contents: they never 
+reach the build of the reference's own references, so a parallel build never compiles a project twice.
+
 ## Packaging Projects
 
 Typically, when creating a package involves more than one project (i.e. main library, some 

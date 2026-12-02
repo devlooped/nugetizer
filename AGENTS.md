@@ -1,0 +1,32 @@
+# NuGetizer: design notes
+
+Build, test and formatting commands are in [.github/copilot-instructions.md](.github/copilot-instructions.md).
+
+## Project reference traversal and parallel builds
+
+`_GetReferencedPackageContents` (src/NuGetizer.Tasks/NuGetizer.targets) calls `GetPackageContents` on each
+nugetized project reference. MSBuild starts a separate configuration of a project for each distinct set of
+global properties, and global properties are inherited by every project a configuration calls. A configuration
+that builds compiles into the same `obj` folder as the normal build, so in a parallel build two of them race
+(`CS2012`, file in use).
+
+Rules that keep packing from building anything twice:
+
+- References are called with the global properties a normal build uses: `SetConfiguration`, `SetPlatform`,
+  `SetTargetFramework` and the reference's own `AdditionalProperties`. Packaging projects add no
+  `AdditionalProperties` to their references.
+- The referencing project decides package paths for referenced contents (`IsPackaging` metadata from its own
+  `BuildingPackage`); `BuildingPackage` isn't passed down.
+- Two inputs change what a reference infers, so they are passed as global properties, for `GetPackageContents` only:
+  - `PackFolder`/`PackFrameworkSpecific`, from `PackFolder` metadata on the reference, or the referencing project's
+    own for `PrivateAssets=all`. They drive item folders, `PackNone`, `PackFrameworkReferences` and the
+    `Microsoft.Build*` dependency defaults inside the reference.
+  - `_PackAsPrivateAssets=true`, for `PrivateAssets=all`. NuGetizer.props and NuGetizer.Shared.targets turn it into
+    `IsPackable=false`. `IsPackable` itself isn't passed, since it can't be told apart from a command-line
+    `-p:IsPackable=false` of the whole build.
+- NuGetizer.Shared.targets adds those three properties to `_GlobalPropertiesToRemoveFromProjectReferences`, which
+  every project reference call of the common targets (`ResolveProjectReferences` and the rest) removes. So they
+  reach the reference's own references through `GetPackageContents` (keeping their inherited meaning), never
+  through a build.
+
+`given_parallel_builds` checks these rules from the global properties of started projects.

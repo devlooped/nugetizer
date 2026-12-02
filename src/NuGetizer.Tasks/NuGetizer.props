@@ -18,6 +18,8 @@ Copyright (c) .NET Foundation. All rights reserved.
     <ImportNuGetBuildTasksPackTargetsFromSdk>false</ImportNuGetBuildTasksPackTargetsFromSdk>
     <!-- Ensure the right value is always available  -->
     <IsCrossTargetingBuild Condition="'$(IsCrossTargetingBuild)' == '' and '$(TargetFrameworks)' != '' and '$(TargetFramework)' == ''">true</IsCrossTargetingBuild>
+    <!-- Packed as private assets of a referencing project: the project body sees it too. Set again in NuGetizer.Shared.targets. -->
+    <IsPackable Condition="'$(_PackAsPrivateAssets)' == 'true'">false</IsPackable>
   </PropertyGroup>
 
   <PropertyGroup Label="Hidden" Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
