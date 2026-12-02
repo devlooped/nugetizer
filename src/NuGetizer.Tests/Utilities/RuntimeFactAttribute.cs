@@ -10,7 +10,7 @@ public class RuntimeFactAttribute : FactAttribute
     /// </summary>
     public RuntimeFactAttribute(string osPlatform)
     {
-        if (osPlatform != null && !RuntimeInformation.IsOSPlatform(OSPlatform.Create(osPlatform)))
+        if (!RuntimePlatform.Is(osPlatform))
             Skip = $"Only running on {osPlatform}.";
     }
 
@@ -48,7 +48,7 @@ public class RuntimeTheoryAttribute : TheoryAttribute
     /// </summary>
     public RuntimeTheoryAttribute(string osPlatform)
     {
-        if (osPlatform != null && !RuntimeInformation.IsOSPlatform(OSPlatform.Create(osPlatform)))
+        if (!RuntimePlatform.Is(osPlatform))
             Skip = $"Only running on {osPlatform}.";
     }
 
@@ -77,4 +77,14 @@ public class RuntimeTheoryAttribute : TheoryAttribute
         }
     }
 #endif
+}
+
+static class RuntimePlatform
+{
+    /// <summary>
+    /// Checks the OS platform case-insensitively: .NET Framework compares names as given
+    /// and only knows the upper-case ones (<c>WINDOWS</c>), unlike .NET.
+    /// </summary>
+    public static bool Is(string osPlatform)
+        => osPlatform == null || RuntimeInformation.IsOSPlatform(OSPlatform.Create(osPlatform.ToUpperInvariant()));
 }

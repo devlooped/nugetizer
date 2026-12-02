@@ -15,14 +15,14 @@ namespace NuGetizer
         public given_a_complex_pack(ITestOutputHelper output)
         {
             this.output = output;
+            // Every test restores the scenario, so none depends on another running first.
+            Builder.BuildScenario(nameof(given_a_complex_pack), target: "Restore", output: output)
+                .AssertSuccess(output);
         }
 
         [RuntimeFact("Windows")]
         public void when_getting_package_target_path_then_gets_package_metadata()
         {
-            Builder.BuildScenario(nameof(given_a_complex_pack), target: "Restore", output: output)
-                .AssertSuccess(output);
-
             var result = Builder.BuildScenario(nameof(given_a_complex_pack), new { Configuration = "Release" }, projectName: "a", target: "GetPackageTargetPath", output: output);
 
             result.AssertSuccess(output);
