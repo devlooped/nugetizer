@@ -2,7 +2,7 @@
   <Import Project="$([MSBuild]::GetPathOfFileAbove(Scenario.props, $(MSBuildThisFileDirectory)))" />
 
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net9.0-windows;net9.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks>net10.0;net10.0-windows;net10.0-maccatalyst</TargetFrameworks>
     <PackOnBuild>true</PackOnBuild>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
