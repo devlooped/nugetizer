@@ -1,9 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Use net472 on Windows (for Desktop MSBuild compatibility), net10.0 on Linux -->
+    <!-- Use net472 on Windows (for Desktop MSBuild compatibility). Elsewhere, tests load in-proc the MSBuild
+         of the SDK that builds them (MSBuildBinPath via ThisAssembly.Project), so target that SDK's runtime.
+         The NuGet.Packaging that NuGetizer.Tasks references must be at least the SDK's own version. -->
     <TargetFramework Condition="$([MSBuild]::IsOSPlatform('Windows'))">net472</TargetFramework>
-    <TargetFramework Condition="!$([MSBuild]::IsOSPlatform('Windows'))">net10.0</TargetFramework>
+    <TargetFramework Condition="!$([MSBuild]::IsOSPlatform('Windows'))">net$(BundledNETCoreAppTargetFrameworkVersion)</TargetFramework>
     <DefaultItemExcludes>$(DefaultItemExcludes);Scenarios\**\*</DefaultItemExcludes>
     <LangVersion>Preview</LangVersion>
     <DisableMSBuildAssemblyCopyCheck>true</DisableMSBuildAssemblyCopyCheck>
@@ -18,11 +20,11 @@
   
   <!-- Conditional direct References (for net10.0 / !net472 path) using HintPath to the *exact* NuGet.*.dll
        copied/built alongside NuGetizer.Tasks.dll. This ensures the compiler sees the same assembly version
-       (e.g. 7.6.0.59) that NuGetizer.Tasks was built against, bypassing the TFM-specific asm version skew
-       (net8/net10 -> 7.6.0.0) from the NuGet.Packaging 7.6.0 package + WarningsAsErrors in CI.
+       (e.g. 8.0.0.137 from lib/net472) that NuGetizer.Tasks was built against, bypassing the TFM-specific asm
+       version skew (lib/net10.0 -> 8.0.0.0) in the NuGet.Packaging package + WarningsAsErrors in CI.
        The PackageReference below is conditioned with ExcludeAssets=compile on net10 to prevent it from
-       injecting the package's net8.0 (7.6.0.0) reference for compile; these manual References supply
-       the matching .59 versions. -->
+       injecting the package's net10.0 (8.0.0.0) reference for compile; these manual References supply
+       the matching net472 versions. -->
   <ItemGroup Condition="'$(TargetFramework)' != 'net472'">
     <Reference Include="NuGet.Packaging">
       <HintPath>..\NuGetizer.Tasks\bin\$(Configuration)\NuGet.Packaging.dll</HintPath>
@@ -58,11 +60,11 @@
     <PackageReference Include="MSBuild.StructuredLogger" Version="2.3.246" />
     <PackageReference Include="System.IO.Compression" Version="4.3.0" />
     <PackageReference Include="System.IO.Compression.ZipFile" Version="4.3.0" />
-    <!-- Condition the NuGet.Packaging ref: for net472 keep normal (picks .59 likely), for net10.0 exclude compile assets
-         so it does not inject the package net8.0 (asm 7.6.0.0) reference. The conditional References above provide
-         the matching .59 dlls from the Tasks build output. -->
-    <PackageReference Include="NuGet.Packaging" Version="7.6.0" Condition="'$(TargetFramework)' == 'net472'" />
-    <PackageReference Include="NuGet.Packaging" Version="7.6.0" ExcludeAssets="compile" Condition="'$(TargetFramework)' != 'net472'" />
+    <!-- Condition the NuGet.Packaging ref: for net472 keep normal, for net10.0 exclude compile assets
+         so it does not inject the package net10.0 (asm 8.0.0.0) reference. The conditional References above provide
+         the matching net472 dlls from the Tasks build output. -->
+    <PackageReference Include="NuGet.Packaging" Version="8.0.0" Condition="'$(TargetFramework)' == 'net472'" />
+    <PackageReference Include="NuGet.Packaging" Version="8.0.0" ExcludeAssets="compile" Condition="'$(TargetFramework)' != 'net472'" />
     <PackageReference Include="ThisAssembly.Project" Version="2.1.5" PrivateAssets="all" />
     <PackageReference Include="ThisAssembly.Strings" Version="2.1.5" PrivateAssets="all" />
   </ItemGroup>
