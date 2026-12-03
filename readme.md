@@ -93,7 +93,7 @@ on the root readme for the project (which typically contains additional informat
 such as how to clone, build and contribute to the repository). In order to maximize reuse for these documentation files, 
 NuGetizer supports includes in the package readme, such as:
 
-```
+```exclude
 This is the package readme.
 <!-- include ../../../readme.md#usage -->
 
