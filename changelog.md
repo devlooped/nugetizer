@@ -1,5 +1,26 @@
 # Changelog
 
+## [v1.5.2](https://github.com/devlooped/nugetizer/tree/v1.5.2) (2026-12-03)
+
+[Full Changelog](https://github.com/devlooped/nugetizer/compare/v1.5.1...v1.5.2)
+
+:sparkles: Implemented enhancements:
+
+- Make project reference traversal safe for parallel builds [\#751](https://github.com/devlooped/nugetizer/pull/751) (@kzu)
+
+:bug: Fixed bugs:
+
+- Bump NuGet.Packaging to 8.0.0 and test on the newest SDK [\#753](https://github.com/devlooped/nugetizer/pull/753) (@kzu)
+
+:hammer: Other:
+
+- Bump all open dependency updates together [\#748](https://github.com/devlooped/nugetizer/issues/748)
+
+:twisted_rightwards_arrows: Merged:
+
+- Fix changelog and markdown includes workflows [\#755](https://github.com/devlooped/nugetizer/pull/755) (@kzu)
+- Bump all open dependency updates together [\#749](https://github.com/devlooped/nugetizer/pull/749) (@Copilot)
+
 ## [v1.5.1](https://github.com/devlooped/nugetizer/tree/v1.5.1) (2026-09-28)
 
 [Full Changelog](https://github.com/devlooped/nugetizer/compare/v1.5.0...v1.5.1)
