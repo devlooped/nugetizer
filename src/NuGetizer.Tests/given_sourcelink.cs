@@ -1,5 +1,4 @@
-﻿using System;
-using Xunit;
+﻿using Xunit;
 using Xunit.Abstractions;
 
 namespace NuGetizer
@@ -13,15 +12,15 @@ namespace NuGetizer
         [Fact]
         public void when_getting_metadata_then_adds_repository_info()
         {
-            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GITHUB_REF")))
-                Environment.SetEnvironmentVariable("GITHUB_REF", "refs/heads/main");
-
+            // Set GITHUB_REF as a project property, like CI does through the environment,
+            // so the branch inference doesn't depend on the test process environment.
             var result = Builder.BuildProject(@"
 <Project Sdk='Microsoft.NET.Sdk'>
   <PropertyGroup>
     <PackageId>Library</PackageId>
     <TargetFramework>netstandard2.0</TargetFramework>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <GITHUB_REF>refs/heads/main</GITHUB_REF>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include='Microsoft.SourceLink.GitHub' Version='1.1.1' PrivateAssets='all' />
@@ -37,7 +36,7 @@ namespace NuGetizer
             Assert.Equal("git", metadata.GetMetadata("RepositoryType"));
             Assert.Equal(ThisAssembly.Project.PrivateRepositoryUrl, metadata.GetMetadata("RepositoryUrl"));
             Assert.NotEmpty(metadata.GetMetadata("RepositoryCommit"));
-            Assert.NotEmpty(metadata.GetMetadata("RepositoryBranch"));
+            Assert.Equal("main", metadata.GetMetadata("RepositoryBranch"));
         }
 
         [Fact]
