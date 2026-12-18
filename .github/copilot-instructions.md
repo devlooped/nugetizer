@@ -7,15 +7,43 @@
 ### Essential Build Commands
 - **Restore dependencies**: `dotnet restore`
 
-- **Build the entire solution**: `dotnet build`
+- **Build the entire solution (Linux/macOS, or non-test projects on Windows)**: `dotnet build`
 
-- **Run tests**: `dnx --yes retest`
+- **Run tests (Linux/macOS)**: `dnx --yes retest`
   - Runs all unit tests across the solution
   - If tests fail due to Azure Storage, run the following commands and retry: `npm install azurite` and `npx azurite &`
 
+- **Build and run tests on Windows**:
+  On Windows, `src/NuGetizer.Tests/NuGetizer.Tests.csproj` targets `net472` and embeds `ThisAssembly.Project.MSBuildBinPath` at build time (`src/NuGetizer.Tests/ModuleInitializer.cs`). Building it with `dotnet build` embeds the .NET SDK `MSBuildBinPath`, causing `net472` tests to fail attempting to load .NET runtime assemblies (such as `System.Runtime`). Match `.github/workflows/build.yml` (lines 48–75):
+
+  1. Restore the Windows test scenario prerequisites from `src/NuGetizer.Tests`:
+     ```pwsh
+     Push-Location src/NuGetizer.Tests
+     dotnet restore Scenarios/given_a_packaging_project/a.nuproj
+     dotnet workload restore Scenarios/given_multitargeting_libraries/uilibrary.csproj
+     ```
+  2. Build `src/NuGetizer.Tests` with Visual Studio Desktop MSBuild (if `msbuild` is not on `PATH`, locate it with `vswhere.exe`):
+     ```pwsh
+     $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
+     & $msbuild -r
+     Pop-Location
+     ```
+     - Locally, `msbuild -r` builds `Debug` by default; pass `-p:Configuration=Release` to match CI `Release` builds (`CI=true` defaults `Configuration` to `Release` in `src/Directory.Build.props`).
+  3. Run tests with `--no-build` so the desktop MSBuild output is not overwritten by an SDK build:
+     ```pwsh
+     dnx --yes retest -- --no-build
+     ```
+     - If `dotnet-retest` is installed globally, `dotnet retest -- --no-build` is equivalent.
+     - **Fallback when `retest` cannot launch** (e.g., `dnx` or `retest` fails to start its child process):
+       ```pwsh
+       dotnet test --no-build
+       ```
+     - Pass `-c Release` after `--no-build` if you built `Release`.
+
 ### Build Validation and CI Requirements
 - **Always run before committing**: 
-  * `dnx --yes retest`
+  * On Windows: build `src/NuGetizer.Tests` with Visual Studio MSBuild and run `dnx --yes retest -- --no-build` (or `dotnet test --no-build` if `retest` cannot launch)
+  * On Linux/macOS: `dnx --yes retest`
   * `dotnet format whitespace -v:diag --exclude ~/.nuget`
   * `dotnet format style -v:diag --exclude ~/.nuget`
 
@@ -72,8 +100,8 @@ Custom xUnit attributes are sometimes used for conditional test execution:
 
 #### dnx Command
 - **Purpose**: built-in tool for running arbitrary dotnet tools that are published on nuget.org. `--yes` auto-confirms install before run.
-- **Example**: `dnx --yes retest` - runs tests with automatic retry on transient failures (retest being a tool package published at https://www.nuget.org/packages/retest)
-- **In CI**: `dnx --yes retest -- --no-build` (skips build, runs tests only)
+- **Example**: `dnx --yes retest` - runs tests with automatic retry on transient failures (retest being a tool package published at https://www.nuget.org/packages/retest). On Windows, always pass `-- --no-build` after building with Visual Studio MSBuild.
+- **In CI**: installs `dotnet-retest` globally and runs `dotnet retest -- --no-build -c:${{ env.Configuration }}` (skips build, runs tests only)
 
 #### Directory.Build.rsp
 - MSBuild response file with default build arguments
