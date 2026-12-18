@@ -241,7 +241,8 @@ class Program
 
                 foundPackage = true;
 
-                var specFile = new FileInfo(metadata.Element("Nuspec").Value).FullName;
+                var specPath = Path.GetFullPath(metadata.Element("Nuspec").Value);
+                var specFile = specPath;
                 if (specFile.StartsWith(Directory.GetCurrentDirectory()))
                     specFile = specFile.Replace(Directory.GetCurrentDirectory(), "");
                 if (specFile.StartsWith(Path.DirectorySeparatorChar) || specFile.StartsWith(Path.AltDirectorySeparatorChar))
@@ -251,8 +252,9 @@ class Program
                 grid.AddColumn().AddColumn();
                 grid.AddRow(new Text("Package", yellow), new Grid().AddColumn()
                     .AddRow($"[yellow]{Path.GetFileName(metadata.Element("NuPkg").Value)}[/]")
-                    .AddRow(new Text(specFile,
-                        new Style(Color.Blue, decoration: Decoration.Underline, link: new FileInfo(metadata.Element("Nuspec").Value).FullName))));
+                    .AddRow(new Paragraph(specFile,
+                        new Style(Color.Blue, decoration: Decoration.Underline),
+                        new Link(new Uri(specPath).AbsoluteUri))));
 
                 var root = new Tree(grid);
 
