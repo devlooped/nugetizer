@@ -33,6 +33,7 @@
     <PackageReference Include="ThisAssembly.Project" Version="2.1.5" PrivateAssets="all" />
     <PackageReference Include="ThisAssembly.Strings" Version="2.1.5" PrivateAssets="all" />
     <PackageReference Include="Minimatch" Version="2.0.0" PrivateAssets="all" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" PrivateAssets="all" Pack="false" />
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" PrivateAssets="all" />
     <!--
       Readme provides pack-time include resolution, tokens, and GitHub relative URL expansion.
@@ -48,10 +49,12 @@
     <ProjectCapability Include="Pack" />
     <ILRepackInclude Include="System.Runtime.CompilerServices.Unsafe" />
     <ILRepackInclude Include="Microsoft.NET.StringTools" />
+    <ILRepackInclude Include="YamlDotNet" />
   </ItemGroup>
 
   <ItemGroup>
     <None Update="@(None)" CopyToOutputDirectory="PreserveNewest" Pack="true" />
+    <None Remove="skills/**/*" />
     <!-- 
       Explicit PackagePath for our build assets so they reliably go under build/ (not content)
       no matter if inference or the SDK pack ends up driving the actual packaging.

@@ -120,6 +120,40 @@ When the `.nupkg` is created, these includes are resolved automatically so you k
 minimum. Nested includes are also supported (i.e. `footer.md` might in turn include a `sponsors.md` file or 
 a fragment of it).
 
+## Agent skills
+
+Place `skills/my-library/SKILL.md` next to your project file and run `dotnet pack`.
+NuGetizer includes the [agent skill](https://devblogs.microsoft.com/dotnet/delivering-skills-in-nuget-packages/)
+under `skills/my-library/` at the package root, alongside its scripts, references and other supporting files.
+Start the file with YAML front matter like this.
+
+```markdown
+---
+name: my-library
+description: Use when configuring MyLibrary for an ASP.NET Core project.
+---
+
+Call AddMyLibrary on the service collection before building the app.
+```
+
+Only immediate subdirectories containing `SKILL.md` qualify. The name must match the directory
+and the description must be nonempty. Review the directory before publishing. NuGetizer skips
+dotfiles, dot directories, symbolic links within a skill and `bin` and `obj` subdirectories.
+Use `<None Update="skills/my-library/draft.md" Pack="false" />` to exclude a project file.
+
+Set `PackageSkillsDirectory` to discover skills under another root. To publish only selected
+skills, disable discovery and point each `PackageSkill` at a manifest or its directory.
+
+```xml
+<PropertyGroup>
+  <PackSkills>false</PackSkills>
+</PropertyGroup>
+<ItemGroup>
+  <PackageSkill Include="../../.github/skills/my-library/SKILL.md" />
+  <PackageSkill Include="../../shared/skills/my-library-testing" />
+</ItemGroup>
+```
+
 ## Replacement Tokens
 
 NuGetizer supports all the [replacement tokens](https://learn.microsoft.com/en-us/nuget/reference/nuspec#replacement-tokens) 
@@ -259,6 +293,7 @@ Whether items are packed by default or not is controlled by properties named aft
 |-----------------|---------------|
 | PackBuildOutput | true |
 | PackReadme      | true |
+| PackSkills      | true |
 | PackSymbols     | true if PackBuildOutput=true (*) |
 | PackSatelliteDlls | true if PackBuildOutput=true (**) |
 | PackRefAssembly | true if PackBuildOutput=true and ProduceReferenceAssembly=true (***) |
@@ -641,6 +676,8 @@ NuGetizer provides many MSBuild properties to control how packages are created. 
 |----------|---------|-------------|
 | **PackBuildOutput** | `true` | Include build output (assemblies) in package. Set to `false` for packages that don't contain libraries (e.g., tools-only or build-only packages). |
 | **PackReadme** | `true` | Automatically include and pack the readme file (`readme.md` by default, or the file specified by `PackageReadmeFile`). |
+| **PackSkills** | `true` | Discover [agent skills](#agent-skills) automatically. Explicit `PackageSkill` items still apply when false. |
+| **PackageSkillsDirectory** | `skills` | Directory containing one subdirectory per distributable skill. |
 | **PackSymbols** | `true` | Include debug symbols (PDB files) in package when `PackBuildOutput=true`. |
 | **PackSatelliteDlls** | `true` | Include satellite resource assemblies in package when `PackBuildOutput=true`. |
 | **PackDependencies** | `true` | Include NuGet package dependencies in the package metadata. Set to `false` to exclude all dependencies. |
