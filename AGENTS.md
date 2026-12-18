@@ -2,6 +2,15 @@
 
 Build, test and formatting commands are in [.github/copilot-instructions.md](.github/copilot-instructions.md).
 
+## Agent skill packing
+
+`_InferPackageSkills` runs after candidate collection in each packable inner build.
+`CollectPackageSkills` validates discovered and explicit manifests, respects candidate
+`Pack=false` exclusions and emits framework-independent `PackageFile` paths. Remove matching
+inference candidates by full path so `PackNone` and content inference cannot add a second copy.
+YamlDotNet is internalized in the task assembly. The Tasks project removes its own skill from
+the general build assets and packs it through discovery. See `given_package_skills`.
+
 ## Project reference traversal and parallel builds
 
 `_GetReferencedPackageContents` (src/NuGetizer.Tasks/NuGetizer.targets) calls `GetPackageContents` on each

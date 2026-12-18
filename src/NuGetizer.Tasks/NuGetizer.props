@@ -42,6 +42,7 @@ Copyright (c) .NET Foundation. All rights reserved.
 
   <ItemGroup>
     <AvailableItemName Include="PackageFile" />
+    <AvailableItemName Include="PackageSkill" />
   </ItemGroup>
 
   <ItemDefinitionGroup>

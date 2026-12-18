@@ -12,6 +12,7 @@ Copyright (c) .NET Foundation. All rights reserved.
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <UsingTask TaskName="NuGetizer.Tasks.InferImplicitPackageReference" AssemblyFile="NuGetizer.Tasks.dll" />
   <UsingTask TaskName="NuGetizer.Tasks.EvaluateWildcards" AssemblyFile="NuGetizer.Tasks.dll" />
+  <UsingTask TaskName="NuGetizer.Tasks.CollectPackageSkills" AssemblyFile="NuGetizer.Tasks.dll" />
 
   <PropertyGroup>
     <!-- When ToolCommandName is set, infer that packaging should default to PackAsTool -->
@@ -22,6 +23,8 @@ Copyright (c) .NET Foundation. All rights reserved.
 
     <!-- Whether to automatically include the $(PackageReadmeFile) file (by default, `readme.md` alongside the project) -->
     <PackReadme Condition="'$(PackReadme)' == ''">true</PackReadme>
+    <PackSkills Condition="'$(PackSkills)' == ''">true</PackSkills>
+    <PackageSkillsDirectory Condition="'$(PackageSkillsDirectory)' == ''">skills</PackageSkillsDirectory>
 
     <!-- Whether to include @(Content) items with CopyToOutputDirectory != '' in the package -->
     <PackContent Condition="'$(PackContent)' == ''">true</PackContent>
@@ -312,7 +315,22 @@ Copyright (c) .NET Foundation. All rights reserved.
 
   </Target>
 
-  <Target Name="InferPackageContents" DependsOnTargets="$(InferPackageContentsDependsOn);_InferPackageIcon;_CollectInferenceCandidates" Returns="@(PackageFile)">
+  <Target Name="_InferPackageSkills" Condition="'$(IsPackable)' == 'true'">
+    <ItemGroup>
+      <_SkillManifest Include="$(PackageSkillsDirectory)/*/SKILL.md" Pack="$(PackSkills)" />
+      <_SkillManifest Include="@(PackageSkill)" />
+    </ItemGroup>
+    <CollectPackageSkills Skills="@(_SkillManifest)" Candidates="@(InferenceCandidate)" Condition="'@(_SkillManifest)' != ''">
+      <Output TaskParameter="Files" ItemName="_InferredPackageFile" />
+      <Output TaskParameter="HandledCandidates" ItemName="_SkillCandidate" />
+    </CollectPackageSkills>
+    <ItemGroup>
+      <!-- PackNone and Content inference must not reintroduce excluded skill files. -->
+      <InferenceCandidate Remove="@(_SkillCandidate)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="InferPackageContents" DependsOnTargets="$(InferPackageContentsDependsOn);_InferPackageIcon;_CollectInferenceCandidates;_InferPackageSkills" Returns="@(PackageFile)">
     <Error Code="NG1004" Condition="'$(PackAsTool)' == 'true' and '$(PackAsPublish)' == 'true'" Text="PackAsTool and PackAsPublish are mutually exclusive." />
 
     <!-- Even if all these conditions are false, the user can still explicitly pack the file, of course -->
