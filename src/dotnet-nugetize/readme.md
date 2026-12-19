@@ -10,7 +10,7 @@ The following is the output of a comprehensive [smart multi-targeted library](ht
 
 The tool will emit the `.nuspec` file so you can inspect precisely what's being packed and from where, should you need to dig deeper. Moreover, it's rendered as a helpful link (in most terminals) so you can click on it directly to open (i.e. from within the VSCode terminal).
 
-NuGetizer supports running `nugetize` on all the samples in the [documentation](https://www.clarius.org/nugetizer/) directly in your browser in a [![GitHub Codespace](https://img.shields.io/badge/-GitHub%20Codespace-black?logo=github)](https://github.com/codespaces/new?hide_repo_select=true&ref=docs&repo=297430130&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fdevcontainer.json)
+NuGetizer supports running `nugetize` on all the samples in the [documentation](https://devlooped.com/nugetizer/) directly in your browser in a [![GitHub Codespace](https://img.shields.io/badge/-GitHub%20Codespace-black?logo=github)](https://github.com/codespaces/new?hide_repo_select=true&ref=docs&repo=297430130&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fdevcontainer.json)
 
 As soon as the codespace is running, just use the terminal to go to the desired sample directory and just run `nugetize`! You can even open a `pwsh` terminal if that's more your thing.
 

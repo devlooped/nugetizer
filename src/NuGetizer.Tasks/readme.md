@@ -105,7 +105,7 @@ And produce the following `nugetize`  tool output:
 > You can open this sample and run it directly in your browser in a [![GitHub Codespace](https://img.shields.io/badge/-GitHub%20Codespace-black?logo=github)](https://github.com/codespaces/new?hide_repo_select=true&ref=docs&repo=297430130&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fdevcontainer.json)
 
 
-[Learn more about NuGetizer](https://www.clarius.org/nugetizer/) and its capabilities from the project 
+[Learn more about NuGetizer](https://devlooped.com/nugetizer/) and its capabilities from the project 
 documentation site.
 
 <!-- include https://github.com/devlooped/sponsors/raw/main/footer.md -->
