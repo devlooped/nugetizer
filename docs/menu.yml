@@ -1,0 +1,11 @@
+# The navigation bar: `home` is its left part and `home2` its right part.
+home:
+  - {path: readme.md, title: "<i class='bi bi-house-door' aria-hidden='true'></i> Home", self: true}
+  - {path: guide/readme.md, title: "<i class='bi bi-compass' aria-hidden='true'></i> Guide", folder: true}
+  - {path: sdk-pack/readme.md, title: "<i class='bi bi-arrow-left-right' aria-hidden='true'></i> SDK Pack", folder: true}
+  - {path: reference/readme.md, title: "<i class='bi bi-sliders' aria-hidden='true'></i> Reference", folder: true}
+  - {path: project/readme.md, title: "<i class='bi bi-diagram-3' aria-hidden='true'></i> Project", folder: true}
+
+home2:
+  - {url: "https://github.com/sponsors/devlooped", title: '<i class="bi bi-heart" aria-hidden="true"></i><span class="visually-hidden">Sponsor</span>', link_class: btn btn-outline-secondary}
+  - {url: "https://github.com/devlooped/nugetizer", title: '<i class="bi bi-github" aria-hidden="true"></i><span class="visually-hidden">GitHub</span>', link_class: btn btn-info}

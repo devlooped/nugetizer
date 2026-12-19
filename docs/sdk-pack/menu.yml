@@ -1,0 +1,4 @@
+sdk-pack:
+  - {path: readme.md, title: "<i class='bi bi-arrow-left-right' aria-hidden='true'></i> NuGetizer vs SDK Pack"}
+  - {path: compatibility.md, title: "<i class='bi bi-check2-circle' aria-hidden='true'></i> Compatibility & differences"}
+  - {path: migration.md, title: "<i class='bi bi-box-arrow-in-right' aria-hidden='true'></i> Migrating from SDK Pack"}

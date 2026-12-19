@@ -1,0 +1,6 @@
+reference:
+  - {path: readme.md, title: "<i class='bi bi-sliders' aria-hidden='true'></i> Overview"}
+  - {path: properties.md, title: "<i class='bi bi-list-ul' aria-hidden='true'></i> MSBuild properties"}
+  - {path: items.md, title: "<i class='bi bi-tags' aria-hidden='true'></i> Items & metadata"}
+  - {path: targets.md, title: "<i class='bi bi-diagram-3' aria-hidden='true'></i> Targets & extensibility"}
+  - {path: diagnostics.md, title: "<i class='bi bi-exclamation-triangle' aria-hidden='true'></i> Diagnostics"}
