@@ -1,0 +1,353 @@
+// The styles of this site, loaded after the theme's (template_theme_override_styles in
+// config.scriban).
+//
+// The brand indigo-purple comes from img/nugetizer.svg (#512BD4). The Lunet theme
+// ships a blue-grey ground and cyan accents; these blocks replace that ground and the
+// blue/cyan accents. Dark mode keeps the same hue and lifts the accent so links and
+// borders remain crisp against the deep indigo background.
+
+@mixin nugetizer-palette-light {
+    --lunet-color-background: #f5f3fc;
+    --lunet-color-background-rgb: 245, 243, 252;
+    --lunet-color-foreground: #120d24;
+    --lunet-color-foreground-rgb: 18, 13, 36;
+    --lunet-color-cursor: #4b3d75;
+    --lunet-color-surface-1: #ece8fa;
+    --lunet-color-surface-2: #e0daf5;
+    --lunet-color-border: rgba(18, 13, 36, 0.14);
+    --lunet-color-border-strong: rgba(18, 13, 36, 0.28);
+    --lunet-color-black: #e0daf5;
+    --lunet-color-blue: #512bd4;
+    --lunet-color-bright-blue: #6b46ee;
+    --lunet-color-cyan: #512bd4;
+    --lunet-color-bright-cyan: #512bd4;
+    --lunet-color-white: #4b3d75;
+    --lunet-color-bright-black: #9687c7;
+    --lunet-color-bright-white: #1c1338;
+    --lunet-code-bg: #ece8fa;
+    --lunet-code-inline-bg: #e3ddf7;
+    --lunet-code-selection-bg: #d1c7f2;
+    --lunet-blockquote-bg: rgba(81, 43, 212, 0.06);
+    --lunet-blockquote-border: #512bd4;
+    --bs-primary: #512bd4;
+    --bs-primary-rgb: 81, 43, 212;
+    --bs-primary-text-emphasis: #3b1da3;
+    --bs-primary-bg-subtle: #ede9fc;
+    --bs-primary-border-subtle: #cbbef7;
+    --bs-focus-ring-color: color-mix(in srgb, #512bd4 35%, transparent);
+}
+
+@mixin nugetizer-palette-dark {
+    --lunet-color-background: #0d0a19;
+    --lunet-color-background-rgb: 13, 10, 25;
+    --lunet-color-foreground: #eeebf9;
+    --lunet-color-foreground-rgb: 238, 235, 249;
+    --lunet-color-cursor: #b4a4eb;
+    --lunet-color-surface-1: #18132d;
+    --lunet-color-surface-2: #241c45;
+    --lunet-color-border: rgba(238, 235, 249, 0.16);
+    --lunet-color-border-strong: rgba(238, 235, 249, 0.28);
+    --lunet-color-black: #1e1738;
+    --lunet-color-blue: #9d80ff;
+    --lunet-color-bright-blue: #b7a2ff;
+    --lunet-color-cyan: #9d80ff;
+    --lunet-color-bright-cyan: #b7a2ff;
+    --lunet-color-white: #b4a4eb;
+    --lunet-color-bright-black: #53467e;
+    --lunet-color-bright-white: #f4f1fc;
+    --lunet-code-bg: #141026;
+    --lunet-code-inline-bg: #1f193a;
+    --lunet-code-selection-bg: #372c66;
+    --lunet-blockquote-bg: rgba(255, 255, 255, 0.04);
+    --lunet-blockquote-border: #9d80ff;
+    --bs-primary: #512bd4;
+    --bs-primary-rgb: 81, 43, 212;
+    --bs-primary-text-emphasis: #d9cffc;
+    --bs-primary-bg-subtle: #20183e;
+    --bs-primary-border-subtle: #5a42ad;
+    --bs-focus-ring-color: color-mix(in srgb, #9d80ff 45%, transparent);
+}
+
+:root,
+:root[data-bs-theme="light"] {
+    @include nugetizer-palette-light;
+}
+
+:root[data-bs-theme="dark"] {
+    @include nugetizer-palette-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-lunet-theme-mode="system"]:not([data-bs-theme]) {
+        @include nugetizer-palette-dark;
+    }
+}
+
+#lunet {
+    .lunet-logo {
+        height: 48px;
+    }
+
+    .btn-primary {
+        --bs-btn-color: var(--lunet-color-background);
+        --bs-btn-bg: var(--lunet-color-blue);
+        --bs-btn-border-color: var(--lunet-color-blue);
+        --bs-btn-hover-color: var(--lunet-color-background);
+        --bs-btn-hover-bg: var(--lunet-color-bright-blue);
+        --bs-btn-hover-border-color: var(--lunet-color-bright-blue);
+        --bs-btn-active-color: var(--lunet-color-background);
+        --bs-btn-active-bg: var(--lunet-color-bright-blue);
+        --bs-btn-active-border-color: var(--lunet-color-bright-blue);
+        --bs-btn-disabled-color: var(--lunet-color-background);
+        --bs-btn-disabled-bg: var(--lunet-color-blue);
+        --bs-btn-disabled-border-color: var(--lunet-color-blue);
+    }
+
+    .btn:focus-visible {
+        box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--lunet-color-blue) 40%, transparent);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--lunet-color-blue);
+        box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--lunet-color-blue) 35%, transparent);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Top navigation bar right-side icon buttons (theme toggle, Sponsor, GitHub)
+// ---------------------------------------------------------------------------
+
+#lunet .navbar .navbar-right {
+    .navbar-nav {
+        flex-direction: row;
+        gap: 0.5rem;
+
+        li {
+            margin-right: 0;
+        }
+    }
+
+    .btn,
+    .navbar-nav a.btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        gap: 0;
+        padding: 0.375rem 0.75rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        border: var(--bs-border-width) solid transparent;
+
+        i.bi,
+        .bi {
+            margin-right: 0;
+            padding: 0;
+        }
+    }
+
+    .lunet-theme-toggle {
+        border-color: var(--lunet-color-border-strong);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// The home page (readme.md)
+// ---------------------------------------------------------------------------
+
+.nugetizer-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+    padding: 3rem 0 2rem;
+
+    @media (min-width: 992px) {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+
+    h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 4.2vw, 3.1rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .lead {
+        max-width: 38rem;
+    }
+}
+
+.nugetizer-eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--lunet-color-cyan);
+    font-family: var(--bs-font-monospace);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+// A project, the command, and its packed output as three labelled rows.
+.nugetizer-run {
+    overflow: hidden;
+    border: 1px solid var(--lunet-color-border-strong);
+    border-radius: 0.75rem;
+    background-color: var(--lunet-code-bg);
+    font-family: var(--bs-font-monospace);
+    font-size: 0.84rem;
+
+    > div {
+        display: grid;
+        grid-template-columns: 5.75rem minmax(0, 1fr);
+        border-top: 1px solid var(--lunet-color-border);
+    }
+
+    > div:first-child {
+        border-top: 0;
+    }
+
+    .nugetizer-run-label {
+        padding: 0.8rem 0.9rem;
+        border-right: 1px solid var(--lunet-color-border);
+        background-color: var(--lunet-color-surface-1);
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+
+    pre {
+        margin: 0;
+        padding: 0.8rem 0.9rem;
+        overflow-x: auto;
+        background: none;
+        color: var(--lunet-prism-text);
+        white-space: pre;
+    }
+
+    .nugetizer-run-program pre {
+        color: var(--lunet-color-bright-cyan);
+    }
+}
+
+.nugetizer-section-title {
+    margin: 3rem 0 0.35rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nugetizer-section-lead {
+    max-width: 48rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+}
+
+.nugetizer-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+}
+
+.nugetizer-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--lunet-color-border);
+    border-radius: 0.75rem;
+    background-color: var(--lunet-color-surface-1);
+    color: var(--bs-body-color);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+        border-color: var(--lunet-color-blue);
+        color: var(--bs-body-color);
+        transform: translateY(-2px);
+    }
+
+    .nugetizer-card-title {
+        display: flex;
+        align-items: center;
+        font-size: 1.12rem;
+        font-weight: 600;
+    }
+
+    .nugetizer-card-tag {
+        color: var(--lunet-color-cyan);
+        font-family: var(--bs-font-monospace);
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
+    .nugetizer-card-note {
+        font-size: 0.9rem;
+        opacity: 0.85;
+    }
+
+    .bi {
+        margin-right: 0.6rem;
+        color: var(--lunet-color-cyan);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nugetizer-card {
+        transition: none;
+
+        &:hover,
+        &:focus-visible {
+            transform: none;
+        }
+    }
+}
+
+// Scenario tabs on the home page (Bootstrap tabs).
+.nugetizer-samples {
+    .nav-tabs {
+        border-bottom-color: var(--lunet-color-border);
+    }
+
+    .nav-link {
+        color: var(--bs-body-color);
+        text-decoration: none;
+    }
+
+    .nav-link.active {
+        border-color: var(--lunet-color-border) var(--lunet-color-border) var(--lunet-code-bg);
+        background-color: var(--lunet-code-bg);
+        color: var(--lunet-color-bright-cyan);
+    }
+
+    pre[class*="language-"] {
+        margin-top: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Pages
+// ---------------------------------------------------------------------------
+
+// Guide and reference pages have wide property/comparison tables: scroll inside the page
+// instead of widening the layout.
+.js-toc-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.js-toc-content .mermaid {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.js-toc-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--lunet-color-border);
+    border-radius: 0.6rem;
+}

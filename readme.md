@@ -3,6 +3,8 @@
 
 Simple, flexible, intuitive and powerful NuGet packaging.
 
+Read the full documentation at [www.devlooped.com/nugetizer](https://www.devlooped.com/nugetizer/).
+
 [![Version](https://img.shields.io/nuget/vpre/NuGetizer.svg?color=royalblue)](https://www.nuget.org/packages/NuGetizer) 
 [![Downloads](https://img.shields.io/nuget/dt/NuGetizer?color=darkmagenta)](https://www.nuget.org/packages/NuGetizer) 
 [![EULA](https://img.shields.io/badge/EULA-OSMF-blue?labelColor=black&color=C9FF30)](osmfeula.txt)

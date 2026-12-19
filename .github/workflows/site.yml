@@ -1,0 +1,47 @@
+# Builds the website (docs/, a Lunet site) and deploys it to GitHub Pages.
+# Requires: Settings > Pages > Build and deployment > Source set to "GitHub Actions".
+
+name: site
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    # The site, and what it imports (docs/import.ps1).
+    paths:
+      - docs/**
+      - changelog.md
+      - img/**
+      - .github/workflows/site.yml
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer one waits for the running one to end.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🛠️ build
+        uses: lunet-io/actions/lunet-build@v1
+        with:
+          site_path: docs
+          build_command: pwsh ./build.ps1
+          # Deployed by the next job: in the same job, deploy-pages may not yet see the artifact just uploaded.
+          deploy_pages: false
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: 🚀 deploy
+        id: deploy
+        uses: actions/deploy-pages@v4

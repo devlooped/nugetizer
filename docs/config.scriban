@@ -1,0 +1,58 @@
+# The NuGetizer website, built with Lunet (https://lunet.io). From this folder:
+#   pwsh build.ps1          builds the site into .lunet/build/www
+#   pwsh build.ps1 -Serve   serves it at http://localhost:4000 and rebuilds on changes
+# How the site is organized: the section "Website" of AGENTS.md.
+
+# The theme: layouts, styles, search, light and dark modes.
+extend "lunet-io/templates"
+
+# The documents and images of the repository that the site shows (such as changelog.md and
+# screenshots in img/): import.ps1 writes them into .lunet/extends/repo, which this lays under the site.
+extend "repo"
+
+# -----------------------------------------------------------------------------
+# The project
+# -----------------------------------------------------------------------------
+# devlooped.github.io is served from www.devlooped.com, and this is a project site: /nugetizer.
+site_project_baseurl = "https://www.devlooped.com"
+site_project_basepath = "/nugetizer"
+
+site_project_name = "NuGetizer"
+site_project_description = "Simple, flexible, intuitive and powerful NuGet packaging for MSBuild and .NET without writing a .nuspec."
+site_project_logo_path = "/img/logo.svg"
+site_project_favicon_path = "/img/favicon.png"
+site_project_package_id = "NuGetizer"
+site_project_github_user = "devlooped"
+site_project_github_repo = "nugetizer"
+site_project_twitter_user = "devlooped"
+site_project_owner_name = "Daniel Cazzulino"
+site_project_owner_alias = "kzu"
+site_project_owner_url = "https://github.com/kzu"
+
+template_theme_override_styles = ["/css/nugetizer.scss"]
+template_footer_ownership_html = "Copyright &copy; Daniel Cazzulino and Contributors"
+template_footer_content_license_html = "- <a href=\"https://github.com/devlooped/nugetizer/blob/main/license.txt\">MIT</a> license, use under the <a href=\"https://github.com/devlooped/nugetizer/blob/main/osmfeula.txt\">OSMF EULA</a>"
+
+site_project_init
+
+# The project has no social banner: the cards carry the title and the description only.
+with cards
+    twitter.card = "summary"
+    twitter.image = null
+    og.image = null
+end
+
+# The script of this site (.lunet/js/nugetizer.js, beside the theme's: Lunet leaves a script of the
+# content folders out of the bundle), and Mermaid for the pages that have a diagram: the script
+# loads it from beside the bundle, so it is copied there and not made part of the bundle.
+with bundle
+    mermaid = resource "npm:mermaid" "11.12.1"
+    content mermaid "/dist/mermaid.min.js" "/js/"
+    js "/js/nugetizer.js"
+end
+
+# -----------------------------------------------------------------------------
+# Content
+# -----------------------------------------------------------------------------
+# The scripts of this folder are not pages.
+excludes.add "/*.ps1"

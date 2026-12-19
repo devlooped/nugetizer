@@ -1,0 +1,4 @@
+# changelog.md is imported by ../import.ps1.
+project:
+  - {path: readme.md, title: "<i class='bi bi-diagram-3' aria-hidden='true'></i> The project"}
+  - {path: changelog.md, title: "<i class='bi bi-clock-history' aria-hidden='true'></i> Changelog"}

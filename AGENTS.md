@@ -39,3 +39,23 @@ Rules that keep packing from building anything twice:
   through a build.
 
 `given_parallel_builds` checks these rules from the global properties of started projects.
+
+## Website
+
+`docs/` is the website, a [Lunet](https://lunet.io) site (`config.scriban`) published to GitHub Pages
+at https://www.devlooped.com/nugetizer by `.github/workflows/site.yml`. `pwsh docs/build.ps1` builds
+it into `docs/.lunet/build/www` and `pwsh docs/build.ps1 -Serve` serves it (`dotnet tool install -g lunet`).
+It follows the `jqlite` and `jsontron` websites (`lunet-io/templates`, custom palette from
+`img/nugetizer.svg` in `docs/css/nugetizer.scss`, three-state theme toggle and Mermaid loader in
+`docs/.lunet/js/nugetizer.js`).
+
+- `docs/guide/` covers installation, `PackageFile` and inference, dependencies, project references,
+  packaging projects/tools, readmes/tokens, agent skills, and `dotnet-nugetize`/inner devloop.
+- `docs/sdk-pack/` compares NuGetizer with the built-in .NET SDK Pack, lists compatibility mappings
+  from `NuGetizer.Compatibility.props`, and provides migration steps.
+- `docs/reference/` documents MSBuild properties, items/metadata/`PackFolderKind`, targets, and `NG*` diagnostics.
+- `docs/project/` documents repository layout, CI dogfooding feeds, and imports `changelog.md` (plus
+  screenshots and logos from `img/`) via `docs/import.ps1` into `docs/.lunet/extends/repo`. Edit the
+  repository source files, not the imported copies.
+- A page is a Scriban template: two opening or two closing braces in a row must not appear in its
+  text or its code.

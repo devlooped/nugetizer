@@ -1,0 +1,9 @@
+guide:
+  - {path: readme.md, title: "<i class='bi bi-rocket-takeoff' aria-hidden='true'></i> Getting started"}
+  - {path: inference.md, title: "<i class='bi bi-box-seam' aria-hidden='true'></i> Content inference & PackageFile"}
+  - {path: dependencies.md, title: "<i class='bi bi-boxes' aria-hidden='true'></i> Dependencies & PrivateAssets"}
+  - {path: project-references.md, title: "<i class='bi bi-diagram-2' aria-hidden='true'></i> Project references"}
+  - {path: packaging-projects.md, title: "<i class='bi bi-layers' aria-hidden='true'></i> Packaging projects & tools"}
+  - {path: readme-and-tokens.md, title: "<i class='bi bi-file-richtext' aria-hidden='true'></i> Readmes, icons & tokens"}
+  - {path: skills.md, title: "<i class='bi bi-stars' aria-hidden='true'></i> Agent skills"}
+  - {path: cli-and-devloop.md, title: "<i class='bi bi-terminal' aria-hidden='true'></i> dotnet-nugetize & devloop"}
