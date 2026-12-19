@@ -1,5 +1,25 @@
 # Changelog
 
+## [v1.6.1](https://github.com/devlooped/nugetizer/tree/v1.6.1) (2026-12-19)
+
+[Full Changelog](https://github.com/devlooped/nugetizer/compare/v1.6.0...v1.6.1)
+
+## [v1.6.0](https://github.com/devlooped/nugetizer/tree/v1.6.0) (2026-12-18)
+
+[Full Changelog](https://github.com/devlooped/nugetizer/compare/v1.5.2...v1.6.0)
+
+:sparkles: Implemented enhancements:
+
+- Pack agent skills by convention and validate their manifests [\#758](https://github.com/devlooped/nugetizer/pull/758) (@kzu)
+
+:bug: Fixed bugs:
+
+- Fix nuspec hyperlinks for Spectre.Console 0.57.2 [\#759](https://github.com/devlooped/nugetizer/pull/759) (@kzu)
+
+:twisted_rightwards_arrows: Merged:
+
+- Test tech debt: run Windows-only tests on net472, decouple given\_sourcelink from GITHUB\_REF [\#757](https://github.com/devlooped/nugetizer/pull/757) (@kzu)
+
 ## [v1.5.2](https://github.com/devlooped/nugetizer/tree/v1.5.2) (2026-12-03)
 
 [Full Changelog](https://github.com/devlooped/nugetizer/compare/v1.5.1...v1.5.2)
@@ -28,10 +48,6 @@
 :sparkles: Implemented enhancements:
 
 - Avoid packing absolute paths and development dependencies [\#746](https://github.com/devlooped/nugetizer/pull/746) (@kzu)
-
-:hammer: Other:
-
-- Snyk unknown license [\#703](https://github.com/devlooped/nugetizer/issues/703)
 
 ## [v1.5.0](https://github.com/devlooped/nugetizer/tree/v1.5.0) (2026-08-06)
 
@@ -165,13 +181,7 @@
 
 :sparkles: Implemented enhancements:
 
-- Razor class libraries and static web assets [\#506](https://github.com/devlooped/nugetizer/issues/506)
-- Package file is always updated on a build even when there are no changes [\#434](https://github.com/devlooped/nugetizer/issues/434)
 - Trim indent/newlines in text-based package metadata [\#627](https://github.com/devlooped/nugetizer/pull/627) (@kzu)
-
-:bug: Fixed bugs:
-
-- A very weird interaction of VS, NuGetizer and NuGet with `packages.lock.json` file. [\#504](https://github.com/devlooped/nugetizer/issues/504)
 
 ## [v1.2.4](https://github.com/devlooped/nugetizer/tree/v1.2.4) (2024-11-25)
 
@@ -202,7 +212,6 @@
 :bug: Fixed bugs:
 
 - Make sure nugetize always sets EnablePackageValidation=false to avoid SDK attempting to validate a non-existent package [\#482](https://github.com/devlooped/nugetizer/issues/482)
-- Cannot imitate DevelopementDependency with PackageReference [\#448](https://github.com/devlooped/nugetizer/issues/448)
 - Don't fail with SDK trying to validate package on nugetize [\#483](https://github.com/devlooped/nugetizer/pull/483) (@kzu)
 
 :twisted_rightwards_arrows: Merged:
@@ -417,7 +426,6 @@
 
 :sparkles: Implemented enhancements:
 
-- F\# projects are not supported [\#191](https://github.com/devlooped/nugetizer/issues/191)
 - Document support for packaging projects [\#55](https://github.com/devlooped/nugetizer/issues/55)
 - Only surface build and analyzer from SponsorLink [\#286](https://github.com/devlooped/nugetizer/pull/286) (@kzu)
 - Support Include/Exclude attributes from Dependency [\#285](https://github.com/devlooped/nugetizer/pull/285) (@kzu)
@@ -474,8 +482,6 @@
 
 - If readme isn't already a @\(None\) item, it's not automatically added to package [\#213](https://github.com/devlooped/nugetizer/issues/213)
 - Support transitive package dependency of referenced \(non-packing\) project [\#199](https://github.com/devlooped/nugetizer/issues/199)
-- Packaging when using Nerdbank.Gitversioning fails [\#198](https://github.com/devlooped/nugetizer/issues/198)
-- Yellow triangle on Nugetizer nuget package reference  under project  dependencies -\> packages  [\#196](https://github.com/devlooped/nugetizer/issues/196)
 - running nugetize fails - unable to find framework [\#189](https://github.com/devlooped/nugetizer/issues/189)
 
 :twisted_rightwards_arrows: Merged:
@@ -504,7 +510,6 @@
 
 - Packaging project generates package improperly [\#139](https://github.com/devlooped/nugetizer/issues/139)
 - Improve compatibility with SDK Pack for tools [\#134](https://github.com/devlooped/nugetizer/issues/134)
-- SDK Pack always packs build as framework-specific [\#133](https://github.com/devlooped/nugetizer/issues/133)
 
 :twisted_rightwards_arrows: Merged:
 
@@ -672,7 +677,7 @@
 
 ## [v0.5.0](https://github.com/devlooped/nugetizer/tree/v0.5.0) (2020-11-25)
 
-[Full Changelog](https://github.com/devlooped/nugetizer/compare/v0.4.12...v0.5.0)
+[Full Changelog](https://github.com/devlooped/nugetizer/compare/v0.4.10...v0.5.0)
 
 :sparkles: Implemented enhancements:
 
@@ -735,7 +740,7 @@
 
 ## [v0.4.6](https://github.com/devlooped/nugetizer/tree/v0.4.6) (2020-10-20)
 
-[Full Changelog](https://github.com/devlooped/nugetizer/compare/v0.4.5...v0.4.6)
+[Full Changelog](https://github.com/devlooped/nugetizer/compare/v0.4.3...v0.4.6)
 
 :twisted_rightwards_arrows: Merged:
 
@@ -764,7 +769,7 @@
 
 ## [v0.4.3](https://github.com/devlooped/nugetizer/tree/v0.4.3) (2020-10-04)
 
-[Full Changelog](https://github.com/devlooped/nugetizer/compare/v0.4.2...v0.4.3)
+[Full Changelog](https://github.com/devlooped/nugetizer/compare/v0.3.0-alpha...v0.4.3)
 
 ## [v0.4.2](https://github.com/devlooped/nugetizer/tree/v0.4.2) (2020-10-04)
 
